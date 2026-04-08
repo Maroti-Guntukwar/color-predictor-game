@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" >    
+</head>
+<body>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 text-center">
+            <div class="card shadow-lg p-4">
+                
+                <h2 class="mb-4">Color Predictor</h2>
+                
+                <div id="resultBox" class="rounded mb-4" style="height: 150px; background-color: #f8f9fa; border: 2px dashed #dee2e6; display: flex; align-items: center; justify-content: center;">
+                    <span id="resultText" class="h4 text-muted">Pick a Color!</span>
+                </div>
+
+                <div class="d-flex justify-content-around">
+                    <button onclick="playGame('Red')" class="btn btn-danger btn-lg px-5">Red</button>
+                    <button onclick="playGame('Green')" class="btn btn-success btn-lg px-5">Green</button>
+                </div>
+
+                <div class="mt-4">
+                    <h5>Score: <span id="score">0</span></h5>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentScore = 0;
+
+function playGame(userChoice) {
+    const colors = ['Red', 'Green'];
+    const randomIndex = Math.floor(Math.random() * colors.length);
+    const winningColor = colors[randomIndex];
+    
+    const resultBox = document.getElementById('resultBox');
+    const resultText = document.getElementById('resultText');
+    const scoreDisplay = document.getElementById('score');
+
+    // Update the box color based on the result
+    resultBox.style.backgroundColor = winningColor === 'Red' ? '#dc3545' : '#198754';
+    resultBox.style.border = "none";
+    resultText.style.color = "white";
+
+    if (userChoice === winningColor) {
+        resultText.innerText = "WINNER! It was " + winningColor;
+        currentScore += 10;
+    } else {
+        resultText.innerText = "LOSE! It was " + winningColor;
+        currentScore = currentScore-10;
+    }
+
+    scoreDisplay.innerText = currentScore;
+}
+</script>
+</body>
+</html>
